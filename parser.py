@@ -57,10 +57,13 @@ def _parse(s: str):
         return nx.empty_graph()
 
 def parse_graph(text: str):
+    plt.ion()
+    
     G = _parse(text)
-
     plt.figure(figsize=(8, 8))
     nx.draw(G, with_labels=True)
-    plt.show()
+
+    plt.show(block=False)
+    plt.pause(0.1)
 
     return G
