@@ -1,52 +1,40 @@
 import os
+import sys
 os.system('cls')
 
 import parser
 import recheck
-import colony
 from ant import Ant
+from colony import Colony
 
 import random
 import networkx as nx
 import matplotlib.pyplot as plt
 
 if __name__ == "__main__":
-    while True:
-        user_input = input("Enter your shape: ")
-        if(user_input == "quit"):
-            break
-        print(f"You entered: {user_input}")
-        try:
-            G = parser.parse_graph(user_input)
-            vertices = G.number_of_nodes()
-            edges = G.number_of_edges()
-        except ValueError:
-            print("Invalid input. Please try again.")
-            continue
-            
-        print(f"Graph: {G}")
+    user_input = input("Enter your shape: ")
+    try:
+        G = parser.parse_graph(user_input)
+        vertices = G.number_of_nodes()
+        edges = G.number_of_edges()
+    except ValueError:
+        print("Invalid input. Please try again.")
+        sys.exit()
+    print(f"Graph: {G}")
 
+    solved = 0
+    iterations = 0
+    for _ in range(30):
+        colony = Colony(G, 10, 1, 2, 0.5, 100, "cycle")
+        was_solved, iters = colony.run(50)
+        if was_solved:
+            solved += 1
+            iterations += iters
 
-        mode = input("Enter your mode: ")
-        counter = 0
-        shortest_list = len(G) + 1
-        longest_list = 0
-
-        for num in range(1000):
-            ant = Ant(G, random.randrange(len(G)), mode)
-            ant.walk()
-
-            if ant.is_solution():
-                counter +=1
-            length = len(ant.path)
-            if length > longest_list:
-                longest_list = length
-            if length < shortest_list:
-                shortest_list = length
-        
-        result = recheck.hamiltonian(G, mode)
-
-        print(f"Count: {counter}/100")
-        print(f"Shortest: {shortest_list}")
-        print(f"Longest: {longest_list}")
-        print(f"Hamiltonian cycle: {result}")
+    print(f"{solved} / 30")
+    average = 0
+    if solved > 0:
+        average = iterations / solved 
+        print(f"Average: {average}")
+    else:
+        print("Never solved")

@@ -50,4 +50,4 @@ class Colony:
             self.step()
             if self.solved == True:
                 break
-        return self.solved, self.interaction 
+        return self.solved, self.iteration 
