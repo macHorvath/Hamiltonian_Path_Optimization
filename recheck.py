@@ -13,6 +13,7 @@ def hamiltonian(G, mode):
         return None
     else:
         raise ValueError("Must be path or cycle")
+    
 def _extend(G, path, visited, mode):
     if len(path) == len(G):
         if mode == "path":
@@ -30,5 +31,6 @@ def _extend(G, path, visited, mode):
                 return save
             path.pop(-1)
             visited.remove(neighbor)
+            
 def _quick_no(G, mode):
     return None

@@ -3,6 +3,7 @@ os.system('cls')
 
 import parser
 import recheck
+import colony
 from ant import Ant
 
 import random

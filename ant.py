@@ -22,12 +22,12 @@ class Ant:
         self.path.append(vertex)
         self.visited.add(vertex)
 
-    def walk(self):
+    def walk(self, tau, alpha, beta):
         while True:
-            options = self.options()
-            if not options:
+            choice = self.choose_next(tau, alpha, beta)
+            if choice is None:
                 break
-            self.move(random.choice(options))
+            self.move(choice)
 
         return self.path
 
@@ -43,7 +43,21 @@ class Ant:
 
 
     def heuristic(self, vertex):
-        return None 
+        count = 0
+        neighbors = list(self.G.neighbors(vertex))
+        for neighbor in neighbors:
+            if neighbor not in self.visited:
+                count += 1
+        return 1/(count + 1) 
 
     def choose_next(self, tau, alpha, beta):
-        return None
+        options = self.options()
+        if not options:
+            return None
+        
+        current = self.path[-1]
+        weights = []
+        for option in options:
+            value = (tau[current, option] ** alpha) * (self.heuristic(option) ** beta)
+            weights.append(value)
+        return random.choices(options, weights)[0]
