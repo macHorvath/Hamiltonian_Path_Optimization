@@ -66,4 +66,5 @@ def parse_graph(text: str):
     plt.show(block=False)
     plt.pause(0.1)
 
+    G = nx.convert_node_labels_to_integers(G, label_attribute="orig")
     return G

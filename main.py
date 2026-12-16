@@ -2,6 +2,7 @@ import os
 os.system('cls')
 
 import parser
+import recheck
 from ant import Ant
 
 import random
@@ -41,7 +42,10 @@ if __name__ == "__main__":
                 longest_list = length
             if length < shortest_list:
                 shortest_list = length
+        
+        result = recheck.hamiltonian(G, mode)
 
         print(f"Count: {counter}/100")
         print(f"Shortest: {shortest_list}")
         print(f"Longest: {longest_list}")
+        print(f"Hamiltonian cycle: {result}")
