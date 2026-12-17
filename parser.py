@@ -2,7 +2,6 @@ import re
 from unicodedata import name
 
 import networkx as nx
-import matplotlib.pyplot as plt
 
 def _complete(*numbers):
 
@@ -35,7 +34,7 @@ def _parse(s: str):
     letters = [char for char in s if char.isalpha()]
     name = ''.join(letters).lower()
 
-    numbers = [char for char in s if char.isdigit()]
+    numbers = [char for char in s if char.isdigit()] #needs fix
 
     if name in FAMILIES:
         function = FAMILIES[name][0]
@@ -57,14 +56,6 @@ def _parse(s: str):
         return nx.empty_graph()
 
 def parse_graph(text: str):
-    plt.ion()
-    
     G = _parse(text)
-    plt.figure(figsize=(8, 8))
-    nx.draw(G, with_labels=True)
-
-    plt.show(block=False)
-    plt.pause(0.1)
-
     G = nx.convert_node_labels_to_integers(G, label_attribute="orig")
     return G
